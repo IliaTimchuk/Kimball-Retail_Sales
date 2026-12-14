@@ -3,13 +3,14 @@ services:
     image: postgres:18.7
     container_name: postgres_retail
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_DB: postgres
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "127.0.0.1:5440:5432"
+      - "5440:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
+      - ./01_scripts/init_database.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
 
 volumes:
   postgres_data:
