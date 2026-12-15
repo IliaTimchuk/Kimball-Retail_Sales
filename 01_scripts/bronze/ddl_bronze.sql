@@ -52,8 +52,8 @@ CREATE TABLE bronze.promotions(
     start_date DATE,
     end_date DATE,
     pct_off INT,
-    display_type TEXT,
-    media TEXT
+    media TEXT,
+    display_type TEXT
 );
 
 CREATE TABLE bronze.store_master(
