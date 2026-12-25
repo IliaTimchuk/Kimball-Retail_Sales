@@ -15,7 +15,8 @@ AS $$
     RAISE NOTICE '>> Truncating table: bronze.erp_products';
     TRUNCATE TABLE bronze.erp_products;
     RAISE NOTICE '>> Loading bronze.erp_products';
-    COPY bronze.erp_products
+    COPY bronze.erp_products (prd_id, sku, upc, prd_nm, brand, category, department,
+                              pack_size, std_cost, list_price, organic_flg)
     FROM '/datasets/erp_products.csv'
     WITH (FORMAT csv, HEADER true, DELIMITER ',');
 
@@ -29,7 +30,8 @@ AS $$
     RAISE NOTICE '>> Truncating table: bronze.promotions';
     TRUNCATE TABLE bronze.promotions;
     RAISE NOTICE '>> Loading table: bronze.promotions';
-    COPY bronze.promotions
+    COPY bronze.promotions (promo_code, campaign_name, eligible_dept, start_date,
+                            end_date, pct_off, media, display_type)
     FROM '/datasets/promotions.csv'
     WITH (FORMAT csv, HEADER true, DELIMITER ',');
 
@@ -38,6 +40,18 @@ AS $$
     RAISE NOTICE '>> Loading table: bronze.store_master';
     COPY bronze.store_master
     FROM '/datasets/store_master.csv'
+    WITH (FORMAT csv, HEADER true, DELIMITER ',');
+
+    RAISE NOTICE '>> Loading bronze.promotion_products';
+    TRUNCATE TABLE bronze.promotion_products;
+    COPY bronze.promotion_products (promo_code, sku)
+    FROM '/datasets/promotion_products.csv'
+    WITH (FORMAT csv, HEADER true, DELIMITER ',');
+
+    RAISE NOTICE '>> Loading bronze.promotion_stores';
+    TRUNCATE TABLE bronze.promotion_stores;
+    COPY bronze.promotion_stores (promo_code, store_no)
+    FROM '/datasets/promotion_stores.csv'
     WITH (FORMAT csv, HEADER true, DELIMITER ',');
     END
 $$;
