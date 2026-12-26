@@ -3,7 +3,9 @@ LANGUAGE plpgsql
 AS $$
     BEGIN
     RAISE NOTICE '=========== LOADING SILVER LAYER ===========';
+    RAISE NOTICE '>> Truncating table: silver.erp_products';
     TRUNCATE TABLE silver.erp_products;
+    RAISE NOTICE '>> Loading silver.erp_products';
     INSERT INTO silver.erp_products
     SELECT
         prd_id AS product_id,
@@ -22,7 +24,9 @@ AS $$
         END AS is_organic
     FROM bronze.erp_products;
 
+    RAISE NOTICE '>> Truncating table: silver.pos_lines';
     TRUNCATE TABLE silver.pos_lines;
+    RAISE NOTICE '>> Loading silver.pos_lines';
     INSERT INTO silver.pos_lines
     SELECT
         store_no AS store_number,
@@ -47,7 +51,9 @@ AS $$
         FROM bronze.pos_lines) AS duplicates
     WHERE record_num = 1;
 
+    RAISE NOTICE '>> Truncating table: silver.promotions';
     TRUNCATE TABLE silver.promotions;
+    RAISE NOTICE '>> Loading silver.promotions';
     INSERT INTO silver.promotions
     SELECT
         UPPER(TRIM(promo_code)) AS promo_code,
@@ -60,7 +66,9 @@ AS $$
         NULLIF(INITCAP(TRIM(media)), '') AS media
     FROM bronze.promotions;
 
+    RAISE NOTICE '>> Truncating table: silver.store_master';
     TRUNCATE TABLE silver.store_master;
+    RAISE NOTICE '>> Loading silver.store_master';
     INSERT INTO silver.store_master
     SELECT
         store_no AS store_number,
@@ -78,7 +86,9 @@ AS $$
         END AS has_pharmacy
     FROM bronze.store_master;
 
-    TRUNCATE silver.promotion_products;
+    RAISE NOTICE '>> Truncating table: silver.promotion_products';
+    TRUNCATE TABLE silver.promotion_products;
+    RAISE NOTICE '>> Loading silver.promotion_products';
     INSERT INTO silver.promotion_products (promo_code, sku)
     SELECT
         UPPER(TRIM(promo_code)) AS promo_code,
@@ -89,7 +99,9 @@ AS $$
         FROM bronze.promotion_products) AS duplicates
     WHERE record_num = 1;
 
-    TRUNCATE silver.promotion_stores;
+    RAISE NOTICE '>> Truncating table: silver.promotion_stores';
+    TRUNCATE TABLE silver.promotion_stores;
+    RAISE NOTICE '>> Loading silver.promotion_stores';
     INSERT INTO silver.promotion_stores
     SELECT
         UPPER(TRIM(promo_code)) AS promo_code,
