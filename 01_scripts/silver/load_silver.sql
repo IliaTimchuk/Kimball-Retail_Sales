@@ -38,8 +38,8 @@ AS $$
         unit_cost,
         discount_amt AS discount_amount,
         net_amt AS net_amount,
-        NULLIF(TRIM(orig_receipt_no), '') AS orig_receipt_number,
-        NULLIF(TRIM(orig_line_no), '') AS orig_line_number,
+        NULLIF(TRIM(orig_receipt_no), '') AS original_receipt_number,
+        NULLIF(TRIM(orig_line_no), '') AS original_line_number,
         loaded_at
     FROM
         (SELECT *,
