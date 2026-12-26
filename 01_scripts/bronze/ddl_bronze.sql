@@ -34,7 +34,7 @@ CREATE TABLE bronze.pos_lines (
     receipt_no       TEXT,
     txn_date         DATE,
     txn_time         TIME,
-    line_no          INT,
+    line_no          TEXT,
     sku              TEXT,
     promo_code       TEXT NULL,
     qty              INT,

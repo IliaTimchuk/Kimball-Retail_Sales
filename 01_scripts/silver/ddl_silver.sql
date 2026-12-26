@@ -29,7 +29,7 @@ CREATE TABLE silver.pos_lines (
     receipt_number           TEXT,
     transaction_date         DATE,
     transaction_time         TIME,
-    line_number              INT,
+    line_number              TEXT,
     sku                      TEXT,
     promo_code               TEXT NULL,
     quantity                 INT,
